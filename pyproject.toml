@@ -1,0 +1,11 @@
+[project]
+name = "local-ai-12gb-notes"
+version = "0.1.0"
+description = "Sanitized telemetry, Atlas SVG reproduction scripts, and SHA-256 provenance verifier for running a 47 GiB MoE model on one 12 GB GPU."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
