@@ -83,9 +83,9 @@ def build_fig4(data: dict, theme: str, fonts_css: str, phone: bool = False) -> s
         ])
         return phone_plate(
             t, fonts_css, "la04-phone", "DWG LA-04",
-            "Figure 4 (mobile): 5-Day Unheatsinked NVMe Thermal Trace and Software Pacing",
+            "DWG LA-04 (mobile): 5-Day Unheatsinked NVMe Thermal Trace and Software Pacing",
             "Panel A plots all 931 five-minute NVMe temperature bins (131,705 samples, 77.6 h active across 114.9 h, broken across 5 telemetry gaps; 61.9 C median, 78.9 C peak, 0 crossings of 80 C). Panel B compares Photon active pacing against Strata Photon.",
-            "FIG. 4 · UNHEATSINKED NVME THERMALS",
+            "DWG LA-04 · UNHEATSINKED NVME THERMALS",
             "131,705 Samples Under Cap Without Heatsink",
             "SMART: 161 media errors at 1% wear, 0 min >= 100 °C warning threshold",
             body,
@@ -135,9 +135,9 @@ def build_fig4(data: dict, theme: str, fonts_css: str, phone: bool = False) -> s
     ])
     return desktop_plate(
         t, fonts_css, f"la04-{theme}", "DWG LA-04",
-        "Figure 4: 5-Day Unheatsinked 2 TB NVMe Thermal Trace (131,705 Samples) and Software Pacing",
+        "DWG LA-04: 5-Day Unheatsinked 2 TB NVMe Thermal Trace (131,705 Samples) and Software Pacing",
         "Panel A plots all 931 five-minute bins (77.6 h active across 114.9 h, broken across 5 telemetry gaps): min-p95 band, p50 median (61.9 C), and max envelope (78.9 C peak) on Strata Photon with 0 crossings of 80 C soft-pace or 84 C stop. Panel B compares Sep 22 swap spill (75.85 C) and Photon active pacing (held <=71.85 C) with Strata Photon.",
-        "FIGURE 4 · UNHEATSINKED 2 TB NVME THERMALS & SOFTWARE PACING",
+        "DWG LA-04 · UNHEATSINKED 2 TB NVME THERMALS & SOFTWARE PACING",
         "POSIX_FADV_DONTNEED + /SYS/CLASS/HWMON GUARD",
         "Photon Held <= 71.85 °C With Pacing; Strata Photon Stayed Under Cap",
         "Strata Photon stayed under its 80 °C pacing point across 131,705 samples (77.6 h active in 114.9 h) without needing to slow down (4 low-RAM stops, 5 SIGTERM, 0 thermal).",

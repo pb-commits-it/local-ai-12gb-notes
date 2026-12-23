@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify SHA256SUMS, manifest SHA-256 consistency, numeric allowlist, SVG axes, git identity, and hygiene rules."""
+"""Verify SHA256SUMS, manifest SHA-256 consistency, prose and SVG numeric allowlist, SVG axes, git identity, and hygiene rules."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +18,8 @@ if str(REPO_ROOT) not in sys.path:
 from scripts.provenance_rules import (
     GLOBAL_HYGIENE_REGEXES,
     METRIC_RE,
+    PROSE_STYLE_HYGIENE_REGEXES,
+    RANGE_METRIC_RE,
     VERIFIED_METRIC_LEDGER,
     find_disallowed_ipv4,
     verify_dataset_invariants,
@@ -156,23 +158,43 @@ def _check_sha256sums(root: Path) -> list[str]:
     return issues
 
 
-def _scan_text_hygiene(rel: str, text: str) -> list[str]:
+def _scan_text_hygiene(rel: str, text: str, *, check_prose_style: bool = False) -> list[str]:
     issues: list[str] = []
     for lineno, line in enumerate(text.splitlines(), 1):
         for name, rx in GLOBAL_HYGIENE_REGEXES:
             if rx.search(line):
                 issues.append(f"hazard:{name}:{rel}:{lineno}")
+        if check_prose_style:
+            for name, rx in PROSE_STYLE_HYGIENE_REGEXES:
+                if rx.search(line):
+                    issues.append(f"hazard:{name}:{rel}:{lineno}")
         for _ip in find_disallowed_ipv4(line):
             issues.append(f"hazard:non_doc_ipv4:{rel}:{lineno}")
     return issues
 
 
+def _norm_unit(unit: str) -> str:
+    return "tokens" if unit == "token" else unit
+
+
 def _check_metric_parity(rel: str, text: str) -> list[str]:
-    return [
-        f"unbacked_metric:{rel}:{m.group(1)} {m.group(2)}"
-        for m in METRIC_RE.finditer(text)
-        if m.group(1) not in VERIFIED_METRIC_LEDGER.get(m.group(2), set())
-    ]
+    """Verify both single metrics and both endpoints of numeric ranges against VERIFIED_METRIC_LEDGER."""
+    issues: list[str] = []
+    for m in METRIC_RE.finditer(text):
+        val = m.group(1) or m.group(3)
+        unit = _norm_unit(m.group(2) or m.group(4))
+        if val not in VERIFIED_METRIC_LEDGER.get(unit, set()):
+            issues.append(f"unbacked_metric:{rel}:{val} {unit}")
+    for m in RANGE_METRIC_RE.finditer(text):
+        v1 = m.group(1) or m.group(4)
+        v2 = m.group(2) or m.group(5)
+        unit = _norm_unit(m.group(3) or m.group(6))
+        allowed = VERIFIED_METRIC_LEDGER.get(unit, set())
+        if v1 not in allowed:
+            issues.append(f"unbacked_metric:{rel}:{v1} {unit}")
+        if v2 not in allowed:
+            issues.append(f"unbacked_metric:{rel}:{v2} {unit}")
+    return issues
 
 
 def _check_svgs(root: Path) -> list[str]:
@@ -187,17 +209,21 @@ def _check_svgs(root: Path) -> list[str]:
         rel = svg_path.relative_to(root).as_posix()
         raw = svg_path.read_text(encoding="utf-8")
         stripped = re.sub(r"data:font/woff2;base64,[A-Za-z0-9+/=]+", "", raw)
-        issues.extend(_scan_text_hygiene(rel, stripped))
+        issues.extend(_scan_text_hygiene(rel, stripped, check_prose_style=True))
+        if "uncensored" in stripped.lower() or "rsalone" in stripped.lower():
+            issues.append(f"svg_contains_disallowed_model_slug:{rel}")
         root_el = ET.fromstring(raw)
-        if not ((root_el.findtext(f"{SVG_NS}title") or "").strip()):
+        title_txt = (root_el.findtext(f"{SVG_NS}title") or "").strip()
+        desc_txt = (root_el.findtext(f"{SVG_NS}desc") or "").strip()
+        if not title_txt:
             issues.append(f"svg_missing_title:{rel}")
-        if not ((root_el.findtext(f"{SVG_NS}desc") or "").strip()):
+        if not desc_txt:
             issues.append(f"svg_missing_desc:{rel}")
         expected_bg = "#0A1834" if svg_path.name.endswith("-dark.svg") else "#EDEBE6"
         first_rect = root_el.find(f"{SVG_NS}rect")
         if first_rect is None or first_rect.attrib.get("fill") != expected_bg:
             issues.append(f"svg_ground_token_mismatch:{rel}")
-        all_text = "\n".join("".join(el.itertext()) for el in root_el.iter(f"{SVG_NS}text"))
+        all_text = "\n".join([title_txt, desc_txt, *["".join(el.itertext()) for el in root_el.iter(f"{SVG_NS}text")]])
         if "Drawn P.E.B." not in all_text or "DWG LA-0" not in all_text:
             issues.append(f"svg_missing_titleblock:{rel}")
         issues.extend(_check_metric_parity(rel, all_text))
@@ -281,7 +307,7 @@ def verify_repository(
             issues.append(f"writeup_missing_required_phrase:{phrase[:36]}")
     for md_name in ("writeup.md", "README.md"):
         txt = (repo_root / md_name).read_text(encoding="utf-8")
-        issues.extend(_scan_text_hygiene(md_name, txt))
+        issues.extend(_scan_text_hygiene(md_name, txt, check_prose_style=True))
         issues.extend(_check_metric_parity(md_name, txt))
     for pat in ("THIRD_PARTY_NOTICES.md", "data/*.json", "data/*.csv", ".github/workflows/*.yml"):
         for p in sorted(repo_root.glob(pat)):
@@ -296,7 +322,7 @@ def verify_repository(
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Verify SHA256SUMS, manifest SHA-256 consistency, dataset-backed numeric allowlist, SVG axes, and hygiene rules."
+        description="Verify SHA256SUMS, manifest SHA-256 consistency, prose and SVG numeric allowlist, SVG axes, and hygiene rules."
     )
     ap.add_argument("--repo", type=Path, default=REPO_ROOT, help="Repository root to verify")
     ap.add_argument("--check-signatures", action="store_true", help="Require SSH/GPG Good ('G') commit signatures")
@@ -311,7 +337,7 @@ def main() -> int:
         for item in issues:
             print(f"FAIL: {item}", file=sys.stderr)
         return 1
-    print(f"PASS: verified SHA256SUMS, manifest digests, numeric allowlist, 12 SVGs, and hygiene rules in {args.repo}")
+    print(f"PASS: verified SHA256SUMS, manifest digests, prose/SVG numeric allowlist, 12 SVGs, and hygiene rules in {args.repo}")
     return 0
 
 

@@ -57,10 +57,16 @@ def test_entrypoints_exist_and_pass_on_repo(tmp_path: Path) -> None:
 
 def test_unbacked_metric_rejected(repo_copy: Path) -> None:
     wp = repo_copy / "writeup.md"
-    wp.write_text(wp.read_text(encoding="utf-8") + "\nSynthetic throughput claim: 812.7 tok/s.\n", encoding="utf-8")
+    wp.write_text(
+        wp.read_text(encoding="utf-8")
+        + "\nSynthetic throughput claim: 812.7 tok/s across 19.4–48.45 tok/s and 4,512-token prompts.\n",
+        encoding="utf-8",
+    )
     _refresh_sha256sums(repo_copy)
     issues = verify_repository(repo_copy, check_git=False, policy_dir=None)
     assert "unbacked_metric:writeup.md:812.7 tok/s" in issues
+    assert "unbacked_metric:writeup.md:19.4 tok/s" in issues
+    assert "unbacked_metric:writeup.md:4,512 tokens" in issues
 
 
 def test_non_doc_ipv4_rejected_and_loopback_allowed(repo_copy: Path) -> None:
