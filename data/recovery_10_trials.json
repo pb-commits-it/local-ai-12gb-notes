@@ -1,0 +1,118 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "handoff_line": 64,
+      "config": "Original 44 CPU / chunk 2048",
+      "stop_stage": "Projected arena chunk 48",
+      "failure_mode": "host_ram_guard",
+      "log_id": null
+    },
+    {
+      "trial": 2,
+      "handoff_line": 65,
+      "config": "43 CPU / chunk 512 stock",
+      "stop_stage": "Module 43/53 (L84, L130)",
+      "failure_mode": "host_ram_guard",
+      "log_id": "logs/flashnext-exl3-recovery43.log"
+    },
+    {
+      "trial": 3,
+      "handoff_line": 66,
+      "config": "42 CPU / chunk 512, glibc trim",
+      "stop_stage": "Module 43/53 (L84, L130)",
+      "failure_mode": "host_ram_guard",
+      "log_id": "logs/flashnext-exl3-recovery42-trim.log"
+    },
+    {
+      "trial": 4,
+      "handoff_line": 67,
+      "config": "41 CPU / chunk 256 stock",
+      "stop_stage": "Module 43/53 (L84, L130)",
+      "failure_mode": "host_ram_guard",
+      "log_id": "logs/flashnext-exl3-recovery41.log"
+    },
+    {
+      "trial": 5,
+      "handoff_line": 68,
+      "config": "42 CPU / chunk 256, jemalloc",
+      "stop_stage": "Module 43/53 (L84, L130)",
+      "failure_mode": "host_ram_guard",
+      "log_id": "logs/flashnext-exl3-recovery42-jemalloc.log"
+    },
+    {
+      "trial": 6,
+      "handoff_line": 69,
+      "config": "40 CPU / chunk 256, jemalloc + expandable CUDA",
+      "stop_stage": "Module 46/53 (L64, L106)",
+      "failure_mode": "vram_12gb_exhausted",
+      "log_id": "logs/flashnext-exl3-recovery40-expandable.log"
+    },
+    {
+      "trial": 7,
+      "handoff_line": 70,
+      "config": "42 CPU / chunk 256 + mapped embedding",
+      "stop_stage": "Module 48/53 (L67, L109)",
+      "failure_mode": "vram_12gb_exhausted",
+      "log_id": "logs/flashnext-exl3-recovery42-mmap.log"
+    },
+    {
+      "trial": 8,
+      "handoff_line": 71,
+      "config": "43 CPU / chunk 256 + mapped embedding",
+      "stop_stage": "Module 45/53, projected 52,224 MiB (L87, L133)",
+      "failure_mode": "host_ram_guard",
+      "log_id": "logs/flashnext-exl3-recovery43-mmap.log"
+    },
+    {
+      "trial": 9,
+      "handoff_line": 72,
+      "config": "45 CPU / chunk 256 + file-backed tail",
+      "stop_stage": "Module 50/53 (L80, L122)",
+      "failure_mode": "vram_12gb_exhausted",
+      "log_id": "logs/flashnext-exl3-recovery45-filearena.log"
+    },
+    {
+      "trial": 10,
+      "handoff_line": 73,
+      "config": "46 CPU / chunk 256 + file-backed tail",
+      "stop_stage": "Module 46/53 chunk 52 (L76-77); paced follow-up stopped module 32/53 at 403.28 s, 68.85 C",
+      "failure_mode": "ssd_thermal_stop",
+      "log_id": "logs/flashnext-exl3-recovery46-filearena.log"
+    }
+  ],
+  "embedding_validation": {
+    "full_tensor_bitwise_equal": true,
+    "forward_4096_tokens_equal": true,
+    "shape": [
+      248320,
+      2560
+    ],
+    "dtype": "torch.bfloat16",
+    "tensor_sha256": "7345b4c38af2237c186801c382bf72b33518ab417c7b399fa7fc8d705fb36878"
+  },
+  "arena_validation": {
+    "byte_equivalence": true,
+    "compared_bytes": 6311936,
+    "chunks": 4,
+    "file_chunks": 3,
+    "host_reserve_preserved": true,
+    "temporary_files_unlinked": true
+  },
+  "baseline_io_summary": {
+    "interval_seconds": 1331.8580198287964,
+    "system_swapout_gib": 5.900844573974609,
+    "system_swapin_gib": 2.830150604248047,
+    "system_disk_read_gib": 15.517440795898438,
+    "system_disk_write_gib": 7.174435138702393,
+    "ssd_peak_c": 75.85,
+    "peak_swap_used_gib": 5.6395263671875,
+    "counter_scope": "host_wide"
+  },
+  "paced_trial_validation": {
+    "full_model_trial": "STOPPED before inference: module 32/53 after 403.28 seconds, SSD 68.85 C",
+    "runtime_ssd_limit_c": 68,
+    "startup_ssd_limit_c": 65,
+    "whole_model_quality": "UNVALIDATED"
+  }
+}

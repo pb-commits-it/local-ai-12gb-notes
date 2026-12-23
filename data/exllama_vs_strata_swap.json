@@ -1,0 +1,905 @@
+{
+  "exllama_logs": [
+    {
+      "filename": "flashnext-lazy-20260922-server.log",
+      "sha256": "6901522ae3d3d3ac727ac290a8c8f7dda1899a94d21e39452dde39c76165f26d",
+      "bytes": 11167,
+      "lines": 183,
+      "mtime_utc": "2026-09-22T20:14:10Z",
+      "summary": {
+        "decode_all_tok_s": null,
+        "decode_warm_tok_s": null
+      },
+      "runs": []
+    },
+    {
+      "filename": "flashnext-lazy-75-20260922-server.log",
+      "sha256": "b2f0ccf4892f8c2e31ceb1691376bf337f6344b5613ef80340e1729dcc1716dc",
+      "bytes": 12219,
+      "lines": 197,
+      "mtime_utc": "2026-09-22T20:47:14Z",
+      "summary": {
+        "decode_all_tok_s": {
+          "n": 2,
+          "min": 19.6,
+          "p10": 20.16,
+          "p25": 21.0,
+          "median": 22.4,
+          "p75": 23.8,
+          "p90": 24.64,
+          "max": 25.2,
+          "mean": 22.4
+        },
+        "decode_warm_tok_s": {
+          "n": 1,
+          "min": 25.2,
+          "p10": 25.2,
+          "p25": 25.2,
+          "median": 25.2,
+          "p75": 25.2,
+          "p90": 25.2,
+          "max": 25.2,
+          "mean": 25.2
+        }
+      },
+      "runs": [
+        {
+          "start_line": 104,
+          "end_line": 107,
+          "timestamp": "15:38:06.832",
+          "req_id": 2,
+          "completion_tokens": 2048,
+          "decode_tok_s": 19.6,
+          "prompt_tokens": 154,
+          "details": "none cached, 154 new in 2.05 s \u00b7 first token 2.07 s, total 106.8 s \u00b7 max_tokens reached",
+          "cold_page_in": true
+        },
+        {
+          "start_line": 110,
+          "end_line": 113,
+          "timestamp": "15:44:24.785",
+          "req_id": 9,
+          "completion_tokens": 3072,
+          "decode_tok_s": 25.2,
+          "prompt_tokens": 2202,
+          "details": "93% cached, 154 new in 1.17 s \u00b7 first token 1.20 s, total 123.0 s \u00b7 max_tokens reached",
+          "cold_page_in": false
+        }
+      ]
+    },
+    {
+      "filename": "flashnext-lazy-metadata-75-20260922-server.log",
+      "sha256": "543e4120ca2e1c48901b64bd1399fd423d895315c0eca336a08e2fbd5edaa365",
+      "bytes": 27364,
+      "lines": 431,
+      "mtime_utc": "2026-09-22T22:12:02Z",
+      "summary": {
+        "decode_all_tok_s": {
+          "n": 14,
+          "min": 14.2,
+          "p10": 21.81,
+          "p25": 25.98,
+          "median": 27.9,
+          "p75": 27.98,
+          "p90": 28.1,
+          "max": 28.2,
+          "mean": 26.01
+        },
+        "decode_warm_tok_s": {
+          "n": 12,
+          "min": 25.1,
+          "p10": 25.75,
+          "p25": 27.62,
+          "median": 27.9,
+          "p75": 28.02,
+          "p90": 28.1,
+          "max": 28.2,
+          "mean": 27.47
+        }
+      },
+      "runs": [
+        {
+          "start_line": 101,
+          "end_line": 104,
+          "timestamp": "16:15:50.028",
+          "req_id": 2,
+          "completion_tokens": 2201,
+          "decode_tok_s": 14.2,
+          "prompt_tokens": 154,
+          "details": "none cached, 154 new in 2.87 s \u00b7 first token 2.90 s, total 158.3 s \u00b7 max_tokens reached",
+          "cold_page_in": true
+        },
+        {
+          "start_line": 108,
+          "end_line": 111,
+          "timestamp": "16:19:54.053",
+          "req_id": 7,
+          "completion_tokens": 3072,
+          "decode_tok_s": 25.6,
+          "prompt_tokens": 4250,
+          "details": "96% cached, 154 new in 1.17 s \u00b7 first token 1.20 s, total 121.2 s \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 258,
+          "end_line": 260,
+          "timestamp": "17:03:02.745",
+          "req_id": 2,
+          "completion_tokens": 128,
+          "decode_tok_s": 20.4,
+          "prompt_tokens": 1598,
+          "details": "none cached, 1,598 new in 23.9 s (67 T/s) \u00b7 first token 23.9 s, total 30.2 s",
+          "cold_page_in": true
+        },
+        {
+          "start_line": 266,
+          "end_line": 268,
+          "timestamp": "17:03:11.465",
+          "req_id": 3,
+          "completion_tokens": 71,
+          "decode_tok_s": 25.1,
+          "prompt_tokens": 2271,
+          "details": "68% cached, 735 new in 5.86 s (125 T/s) \u00b7 first token 5.87 s, total 8.69 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 274,
+          "end_line": 276,
+          "timestamp": "17:04:54.816",
+          "req_id": 4,
+          "completion_tokens": 2750,
+          "decode_tok_s": 27.8,
+          "prompt_tokens": 2633,
+          "details": "78% cached, 585 new in 4.26 s (137 T/s) \u00b7 first token 4.28 s, total 103.3 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 280,
+          "end_line": 283,
+          "timestamp": "17:06:13.821",
+          "req_id": 5,
+          "completion_tokens": 1850,
+          "decode_tok_s": 27.9,
+          "prompt_tokens": 6244,
+          "details": "66% cached, 2,148 new in 12.7 s (169 T/s) \u00b7 first token 12.7 s, total 79.0 s \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 289,
+          "end_line": 291,
+          "timestamp": "17:06:21.085",
+          "req_id": 6,
+          "completion_tokens": 48,
+          "decode_tok_s": 27.1,
+          "prompt_tokens": 1598,
+          "details": "96% cached, 62 new in 0.60 s \u00b7 first token 0.61 s, total 2.38 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 297,
+          "end_line": 299,
+          "timestamp": "17:06:31.866",
+          "req_id": 7,
+          "completion_tokens": 208,
+          "decode_tok_s": 27.9,
+          "prompt_tokens": 2013,
+          "details": "76% cached, 477 new in 3.31 s (144 T/s) \u00b7 first token 3.32 s, total 10.8 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 305,
+          "end_line": 307,
+          "timestamp": "17:08:14.476",
+          "req_id": 8,
+          "completion_tokens": 2706,
+          "decode_tok_s": 27.9,
+          "prompt_tokens": 2631,
+          "details": "68% cached, 839 new in 5.62 s (149 T/s) \u00b7 first token 5.64 s, total 102.6 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 313,
+          "end_line": 315,
+          "timestamp": "17:08:26.530",
+          "req_id": 9,
+          "completion_tokens": 86,
+          "decode_tok_s": 27.9,
+          "prompt_tokens": 5593,
+          "details": "73% cached, 1,497 new in 8.89 s (168 T/s) \u00b7 first token 8.90 s, total 12.0 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 321,
+          "end_line": 323,
+          "timestamp": "17:09:17.628",
+          "req_id": 10,
+          "completion_tokens": 1311,
+          "decode_tok_s": 28.0,
+          "prompt_tokens": 5967,
+          "details": "90% cached, 591 new in 4.25 s (139 T/s) \u00b7 first token 4.26 s, total 51.1 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 326,
+          "end_line": 329,
+          "timestamp": "17:09:34.441",
+          "req_id": 11,
+          "completion_tokens": 172,
+          "decode_tok_s": 28.1,
+          "prompt_tokens": 7556,
+          "details": "78% cached, 1,668 new in 10.6 s (157 T/s) \u00b7 first token 10.6 s, total 16.7 s \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 335,
+          "end_line": 337,
+          "timestamp": "17:09:42.767",
+          "req_id": 12,
+          "completion_tokens": 77,
+          "decode_tok_s": 28.1,
+          "prompt_tokens": 1598,
+          "details": "96% cached, 62 new in 0.58 s \u00b7 first token 0.59 s, total 3.33 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 343,
+          "end_line": 345,
+          "timestamp": "17:09:51.724",
+          "req_id": 13,
+          "completion_tokens": 126,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 2181,
+          "details": "70% cached, 645 new in 4.46 s (145 T/s) \u00b7 first token 4.47 s, total 8.93 s",
+          "cold_page_in": false
+        }
+      ]
+    },
+    {
+      "filename": "flashnext-lazy-context32-20260922-server.log",
+      "sha256": "c27a73fad2a6500ce99243958376a0a16c8ee9107b89a166635388e5ca94a84f",
+      "bytes": 27258,
+      "lines": 414,
+      "mtime_utc": "2026-09-23T01:13:53Z",
+      "summary": {
+        "decode_all_tok_s": {
+          "n": 40,
+          "min": 21.1,
+          "p10": 27.39,
+          "p25": 28.0,
+          "median": 28.2,
+          "p75": 28.3,
+          "p90": 28.4,
+          "max": 28.5,
+          "mean": 27.88
+        },
+        "decode_warm_tok_s": {
+          "n": 39,
+          "min": 25.1,
+          "p10": 27.48,
+          "p25": 28.05,
+          "median": 28.2,
+          "p75": 28.3,
+          "p90": 28.4,
+          "max": 28.5,
+          "mean": 28.05
+        }
+      },
+      "runs": [
+        {
+          "start_line": 104,
+          "end_line": 106,
+          "timestamp": "17:44:47.731",
+          "req_id": 4,
+          "completion_tokens": 84,
+          "decode_tok_s": 21.1,
+          "prompt_tokens": 1598,
+          "details": "none cached, 1,598 new in 16.2 s (99 T/s) \u00b7 first token 16.2 s, total 20.2 s",
+          "cold_page_in": true
+        },
+        {
+          "start_line": 112,
+          "end_line": 114,
+          "timestamp": "17:44:56.135",
+          "req_id": 5,
+          "completion_tokens": 72,
+          "decode_tok_s": 25.1,
+          "prompt_tokens": 2227,
+          "details": "69% cached, 691 new in 5.47 s (126 T/s) \u00b7 first token 5.48 s, total 8.35 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 120,
+          "end_line": 122,
+          "timestamp": "17:48:26.629",
+          "req_id": 6,
+          "completion_tokens": 5674,
+          "decode_tok_s": 27.5,
+          "prompt_tokens": 2590,
+          "details": "79% cached, 542 new in 3.77 s (144 T/s) \u00b7 first token 3.80 s, total 210.4 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 128,
+          "end_line": 130,
+          "timestamp": "17:49:11.207",
+          "req_id": 7,
+          "completion_tokens": 508,
+          "decode_tok_s": 26.7,
+          "prompt_tokens": 8292,
+          "details": "49% cached, 4,196 new in 25.5 s (165 T/s) \u00b7 first token 25.5 s, total 44.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 136,
+          "end_line": 138,
+          "timestamp": "17:49:26.650",
+          "req_id": 8,
+          "completion_tokens": 287,
+          "decode_tok_s": 27.3,
+          "prompt_tokens": 8829,
+          "details": "93% cached, 637 new in 4.88 s (131 T/s) \u00b7 first token 4.89 s, total 15.4 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 144,
+          "end_line": 146,
+          "timestamp": "17:53:35.716",
+          "req_id": 9,
+          "completion_tokens": 6869,
+          "decode_tok_s": 28.0,
+          "prompt_tokens": 9203,
+          "details": "95% cached, 499 new in 3.66 s (136 T/s) \u00b7 first token 3.69 s, total 248.8 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 152,
+          "end_line": 154,
+          "timestamp": "17:54:32.812",
+          "req_id": 10,
+          "completion_tokens": 568,
+          "decode_tok_s": 28.0,
+          "prompt_tokens": 16103,
+          "details": "64% cached, 5,863 new in 36.7 s (160 T/s) \u00b7 first token 36.7 s, total 57.0 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 160,
+          "end_line": 162,
+          "timestamp": "17:54:41.955",
+          "req_id": 11,
+          "completion_tokens": 185,
+          "decode_tok_s": 28.0,
+          "prompt_tokens": 16702,
+          "details": "98% cached, 318 new in 2.48 s (128 T/s) \u00b7 first token 2.49 s, total 9.10 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 168,
+          "end_line": 170,
+          "timestamp": "17:54:51.232",
+          "req_id": 12,
+          "completion_tokens": 122,
+          "decode_tok_s": 28.0,
+          "prompt_tokens": 17309,
+          "details": "96% cached, 669 new in 4.82 s (139 T/s) \u00b7 first token 4.83 s, total 9.18 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 176,
+          "end_line": 178,
+          "timestamp": "17:55:23.214",
+          "req_id": 13,
+          "completion_tokens": 679,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 18251,
+          "details": "94% cached, 1,099 new in 7.78 s (141 T/s) \u00b7 first token 7.79 s, total 31.9 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 184,
+          "end_line": 186,
+          "timestamp": "17:55:35.929",
+          "req_id": 14,
+          "completion_tokens": 202,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 18961,
+          "details": "96% cached, 785 new in 5.50 s (143 T/s) \u00b7 first token 5.51 s, total 12.7 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 192,
+          "end_line": 194,
+          "timestamp": "17:56:14.165",
+          "req_id": 15,
+          "completion_tokens": 913,
+          "decode_tok_s": 27.4,
+          "prompt_tokens": 19614,
+          "details": "97% cached, 670 new in 4.80 s (140 T/s) \u00b7 first token 4.82 s, total 38.1 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 200,
+          "end_line": 202,
+          "timestamp": "17:56:51.546",
+          "req_id": 16,
+          "completion_tokens": 998,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 20646,
+          "details": "99% cached, 166 new in 1.33 s \u00b7 first token 1.34 s, total 36.6 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 208,
+          "end_line": 210,
+          "timestamp": "17:57:11.357",
+          "req_id": 17,
+          "completion_tokens": 348,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 21672,
+          "details": "94% cached, 1,192 new in 7.39 s (161 T/s) \u00b7 first token 7.40 s, total 19.7 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 216,
+          "end_line": 218,
+          "timestamp": "17:57:24.986",
+          "req_id": 18,
+          "completion_tokens": 255,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 22078,
+          "details": "97% cached, 574 new in 4.00 s (144 T/s) \u00b7 first token 4.01 s, total 13.0 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 224,
+          "end_line": 226,
+          "timestamp": "17:59:03.334",
+          "req_id": 19,
+          "completion_tokens": 2656,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 22619,
+          "details": "97% cached, 603 new in 4.20 s (144 T/s) \u00b7 first token 4.22 s, total 98.2 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 232,
+          "end_line": 234,
+          "timestamp": "17:59:24.933",
+          "req_id": 20,
+          "completion_tokens": 398,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 25304,
+          "details": "95% cached, 1,240 new in 7.47 s (166 T/s) \u00b7 first token 7.48 s, total 21.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 240,
+          "end_line": 242,
+          "timestamp": "17:59:47.171",
+          "req_id": 21,
+          "completion_tokens": 474,
+          "decode_tok_s": 28.1,
+          "prompt_tokens": 25777,
+          "details": "97% cached, 689 new in 4.68 s (147 T/s) \u00b7 first token 4.69 s, total 21.6 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 248,
+          "end_line": 250,
+          "timestamp": "18:00:00.115",
+          "req_id": 22,
+          "completion_tokens": 225,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 26280,
+          "details": "97% cached, 680 new in 4.92 s (138 T/s) \u00b7 first token 4.93 s, total 12.9 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 256,
+          "end_line": 258,
+          "timestamp": "18:00:07.913",
+          "req_id": 23,
+          "completion_tokens": 123,
+          "decode_tok_s": 28.1,
+          "prompt_tokens": 26534,
+          "details": "98% cached, 422 new in 3.36 s (126 T/s) \u00b7 first token 3.37 s, total 7.74 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 262,
+          "end_line": 264,
+          "timestamp": "18:00:36.620",
+          "req_id": 24,
+          "completion_tokens": 663,
+          "decode_tok_s": 28.1,
+          "prompt_tokens": 27077,
+          "details": "97% cached, 709 new in 4.98 s (142 T/s) \u00b7 first token 4.99 s, total 28.6 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 268,
+          "end_line": 270,
+          "timestamp": "18:03:15.275",
+          "req_id": 25,
+          "completion_tokens": 1386,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 17088,
+          "details": "none cached, 17,088 new in 109.6 s (156 T/s) \u00b7 first token 109.6 s, total 158.6 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 276,
+          "end_line": 278,
+          "timestamp": "18:03:33.733",
+          "req_id": 27,
+          "completion_tokens": 141,
+          "decode_tok_s": 28.4,
+          "prompt_tokens": 1598,
+          "details": "none cached, 1,598 new in 11.8 s (136 T/s) \u00b7 first token 11.8 s, total 16.7 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 284,
+          "end_line": 286,
+          "timestamp": "18:03:39.915",
+          "req_id": 28,
+          "completion_tokens": 68,
+          "decode_tok_s": 28.5,
+          "prompt_tokens": 2108,
+          "details": "73% cached, 572 new in 3.76 s (152 T/s) \u00b7 first token 3.77 s, total 6.16 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 292,
+          "end_line": 294,
+          "timestamp": "18:07:38.444",
+          "req_id": 29,
+          "completion_tokens": 6626,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 2586,
+          "details": "79% cached, 538 new in 3.50 s (154 T/s) \u00b7 first token 3.53 s, total 238.4 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 300,
+          "end_line": 302,
+          "timestamp": "18:11:05.100",
+          "req_id": 30,
+          "completion_tokens": 5620,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 9538,
+          "details": "86% cached, 1,346 new in 7.87 s (171 T/s) \u00b7 first token 7.91 s, total 206.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 308,
+          "end_line": 310,
+          "timestamp": "18:13:38.693",
+          "req_id": 31,
+          "completion_tokens": 4161,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 15190,
+          "details": "94% cached, 854 new in 6.09 s (140 T/s) \u00b7 first token 6.12 s, total 153.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 316,
+          "end_line": 318,
+          "timestamp": "18:14:23.872",
+          "req_id": 33,
+          "completion_tokens": 1066,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 19383,
+          "details": "95% cached, 951 new in 7.50 s (127 T/s) \u00b7 first token 7.51 s, total 45.1 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 324,
+          "end_line": 326,
+          "timestamp": "18:15:02.202",
+          "req_id": 34,
+          "completion_tokens": 836,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 20480,
+          "details": "94% cached, 1,280 new in 8.74 s (146 T/s) \u00b7 first token 8.75 s, total 38.3 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 332,
+          "end_line": 334,
+          "timestamp": "18:16:29.953",
+          "req_id": 35,
+          "completion_tokens": 2458,
+          "decode_tok_s": 28.4,
+          "prompt_tokens": 21367,
+          "details": "99% cached, 119 new in 1.09 s \u00b7 first token 1.11 s, total 87.7 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 340,
+          "end_line": 342,
+          "timestamp": "18:16:51.475",
+          "req_id": 36,
+          "completion_tokens": 340,
+          "decode_tok_s": 28.4,
+          "prompt_tokens": 23856,
+          "details": "94% cached, 1,328 new in 9.47 s (140 T/s) \u00b7 first token 9.48 s, total 21.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 348,
+          "end_line": 350,
+          "timestamp": "18:17:06.960",
+          "req_id": 37,
+          "completion_tokens": 346,
+          "decode_tok_s": 28.4,
+          "prompt_tokens": 24228,
+          "details": "98% cached, 420 new in 3.23 s (130 T/s) \u00b7 first token 3.24 s, total 15.4 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 356,
+          "end_line": 358,
+          "timestamp": "18:17:13.718",
+          "req_id": 38,
+          "completion_tokens": 74,
+          "decode_tok_s": 28.5,
+          "prompt_tokens": 24606,
+          "details": "98% cached, 542 new in 4.09 s (133 T/s) \u00b7 first token 4.10 s, total 6.70 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 364,
+          "end_line": 366,
+          "timestamp": "18:18:21.845",
+          "req_id": 39,
+          "completion_tokens": 1498,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 26570,
+          "details": "92% cached, 1,994 new in 14.9 s (133 T/s) \u00b7 first token 15.0 s, total 68.0 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 372,
+          "end_line": 374,
+          "timestamp": "18:19:06.874",
+          "req_id": 40,
+          "completion_tokens": 975,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 28174,
+          "details": "94% cached, 1,550 new in 10.4 s (149 T/s) \u00b7 first token 10.4 s, total 44.9 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 380,
+          "end_line": 382,
+          "timestamp": "18:19:29.474",
+          "req_id": 41,
+          "completion_tokens": 504,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 29361,
+          "details": "98% cached, 689 new in 4.71 s (146 T/s) \u00b7 first token 4.72 s, total 22.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 387,
+          "end_line": 389,
+          "timestamp": "18:19:48.123",
+          "req_id": 42,
+          "completion_tokens": 226,
+          "decode_tok_s": 28.4,
+          "prompt_tokens": 30720,
+          "details": "95% cached, 1,536 new in 10.6 s (146 T/s) \u00b7 first token 10.6 s, total 18.5 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 392,
+          "end_line": 395,
+          "timestamp": "18:20:19.721",
+          "req_id": 43,
+          "completion_tokens": 781,
+          "decode_tok_s": 28.2,
+          "prompt_tokens": 30977,
+          "details": "98% cached, 513 new in 3.82 s (134 T/s) \u00b7 first token 3.83 s, total 31.5 s \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 399,
+          "end_line": 401,
+          "timestamp": "18:23:10.528",
+          "req_id": 44,
+          "completion_tokens": 1205,
+          "decode_tok_s": 28.3,
+          "prompt_tokens": 20304,
+          "details": "none cached, 20,304 new in 128.1 s (158 T/s) \u00b7 first token 128.1 s, total 170.7 s",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 409,
+          "end_line": 411,
+          "timestamp": "20:12:12.685",
+          "req_id": 46,
+          "completion_tokens": 11427,
+          "decode_tok_s": 27.6,
+          "prompt_tokens": 335,
+          "details": "none cached, 335 new in 2.52 s (133 T/s) \u00b7 first token 2.58 s, total 417.3 s",
+          "cold_page_in": false
+        }
+      ]
+    },
+    {
+      "filename": "flashnext-full-bench-32k-20261004-b-server.log",
+      "sha256": "de749e9033c43b1821387d6f39c282947886414693f7a80bc21070c5d578c1d5",
+      "bytes": 13455,
+      "lines": 166,
+      "mtime_utc": "2026-10-04T13:36:28Z",
+      "summary": {
+        "decode_all_tok_s": {
+          "n": 5,
+          "min": 8.9,
+          "p10": 13.78,
+          "p25": 21.1,
+          "median": 24.1,
+          "p75": 25.3,
+          "p90": 25.66,
+          "max": 25.9,
+          "mean": 21.06
+        },
+        "decode_warm_tok_s": {
+          "n": 4,
+          "min": 21.1,
+          "p10": 22.0,
+          "p25": 23.35,
+          "median": 24.7,
+          "p75": 25.45,
+          "p90": 25.72,
+          "max": 25.9,
+          "mean": 24.1
+        }
+      },
+      "runs": [
+        {
+          "start_line": 132,
+          "end_line": 135,
+          "timestamp": "08:18:30.240",
+          "req_id": 2,
+          "completion_tokens": 2048,
+          "decode_tok_s": 8.9,
+          "prompt_tokens": 335,
+          "details": "none cached, 335 new in 29.8 s (11 T/s) \u00b7 queued 0.51 s, first token 30.3 s, total 260.8 s \u00b7 draft 911/1137 accepted (80%) \u00b7 max_tokens reached",
+          "cold_page_in": true
+        },
+        {
+          "start_line": 139,
+          "end_line": 142,
+          "timestamp": "08:24:30.780",
+          "req_id": 3,
+          "completion_tokens": 2048,
+          "decode_tok_s": 24.1,
+          "prompt_tokens": 335,
+          "details": "76% cached, 79 new in 7.94 s \u00b7 first token 7.97 s, total 92.9 s \u00b7 draft 885/1163 accepted (76%) \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 146,
+          "end_line": 149,
+          "timestamp": "08:26:28.228",
+          "req_id": 4,
+          "completion_tokens": 2048,
+          "decode_tok_s": 25.9,
+          "prompt_tokens": 335,
+          "details": "76% cached, 79 new in 8.18 s \u00b7 first token 8.21 s, total 87.3 s \u00b7 draft 906/1142 accepted (79%) \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 153,
+          "end_line": 156,
+          "timestamp": "08:28:27.901",
+          "req_id": 5,
+          "completion_tokens": 2048,
+          "decode_tok_s": 25.3,
+          "prompt_tokens": 335,
+          "details": "76% cached, 79 new in 8.24 s \u00b7 first token 8.26 s, total 89.3 s \u00b7 draft 931/1117 accepted (83%) \u00b7 max_tokens reached",
+          "cold_page_in": false
+        },
+        {
+          "start_line": 160,
+          "end_line": 163,
+          "timestamp": "08:36:03.747",
+          "req_id": 6,
+          "completion_tokens": 8192,
+          "decode_tok_s": 21.1,
+          "prompt_tokens": 335,
+          "details": "76% cached, 79 new in 36.5 s \u00b7 queued 0.71 s, first token 37.2 s, total 425.4 s \u00b7 draft 3386/4806 accepted (70%) \u00b7 max_tokens reached",
+          "cold_page_in": false
+        }
+      ]
+    }
+  ],
+  "exllama_combined_summary": {
+    "decode_all_tok_s": {
+      "n": 61,
+      "min": 8.9,
+      "p10": 24.1,
+      "p25": 27.3,
+      "median": 28.1,
+      "p75": 28.3,
+      "p90": 28.4,
+      "max": 28.5,
+      "mean": 26.71
+    },
+    "decode_warm_tok_s": {
+      "n": 56,
+      "min": 21.1,
+      "p10": 25.45,
+      "p25": 27.75,
+      "median": 28.1,
+      "p75": 28.3,
+      "p90": 28.4,
+      "max": 28.5,
+      "mean": 27.59
+    }
+  },
+  "strata_abc_summary": {
+    "arm_a_0148_baseline": {
+      "decode_tok_s": {
+        "n": 5,
+        "min": 77.47,
+        "p10": 81.13,
+        "p25": 86.61,
+        "median": 92.55,
+        "p75": 95.58,
+        "p90": 97.12,
+        "max": 98.14,
+        "mean": 90.07
+      },
+      "passes": {
+        "T1_short_algo": true,
+        "T2_sec_json": true,
+        "T3_8k_turn1": true,
+        "T4_8k_turn2_cached": null,
+        "T5_32k_thinking": true
+      }
+    },
+    "arm_b_040_lossless": {
+      "decode_tok_s": {
+        "n": 5,
+        "min": 94.39,
+        "p10": 97.18,
+        "p25": 101.36,
+        "median": 105.02,
+        "p75": 109.55,
+        "p90": 118.16,
+        "max": 123.9,
+        "mean": 106.84
+      },
+      "passes": {
+        "T1_short_algo": true,
+        "T2_sec_json": true,
+        "T3_8k_turn1": true,
+        "T4_8k_turn2_cached": null,
+        "T5_32k_thinking": true
+      }
+    },
+    "arm_c_040_nitrous": {
+      "decode_tok_s": {
+        "n": 5,
+        "min": 83.0,
+        "p10": 84.02,
+        "p25": 85.55,
+        "median": 91.13,
+        "p75": 92.97,
+        "p90": 95.72,
+        "max": 97.56,
+        "mean": 90.04
+      },
+      "passes": {
+        "T1_short_algo": true,
+        "T2_sec_json": true,
+        "T3_8k_turn1": true,
+        "T4_8k_turn2_cached": null,
+        "T5_32k_thinking": false
+      }
+    }
+  }
+}

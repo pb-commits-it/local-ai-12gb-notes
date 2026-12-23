@@ -1,0 +1,525 @@
+{
+  "schema": "local-ai-12gb-notes.provenance.v1",
+  "hardware_statement": "one 12 GB RTX 5070, Ryzen 7 9700X, 64 GB DDR5, and one unheatsinked 2 TB NVMe SSD",
+  "included_stories": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    16
+  ],
+  "excluded_stories": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "raw_files": [
+    {
+      "logical_id": "logs/llama-qwen36.log",
+      "bytes": 2229,
+      "lines": 22,
+      "mtime_utc": "2026-09-21T21:30:03Z",
+      "sha256": "314c6c7fedd6569cefa3e434dd46c9e76464f800415f5b6746659ce2c6052502",
+      "stories": [
+        11
+      ]
+    },
+    {
+      "logical_id": "logs/llama-qwen36-moe.log",
+      "bytes": 53153,
+      "lines": 456,
+      "mtime_utc": "2026-09-21T22:16:08Z",
+      "sha256": "d2b1b1a698ac4aa0ba0fe719870176ddb6f2c6c2100f9595cdd1df93e7ceca45",
+      "stories": [
+        11
+      ]
+    },
+    {
+      "logical_id": "logs/llama-qwen36-moe-ctx.log",
+      "bytes": 116922,
+      "lines": 1011,
+      "mtime_utc": "2026-09-22T03:56:44Z",
+      "sha256": "ce70cc585d125a43cfcd20d143a317bb8a8f3ef810b381f2664e8bde461f2e8b",
+      "stories": [
+        11
+      ]
+    },
+    {
+      "logical_id": "logs/llama-qwen36-moe-ncmoe29.log",
+      "bytes": 199976,
+      "lines": 1751,
+      "mtime_utc": "2026-09-22T14:02:30Z",
+      "sha256": "272af1bc2308e2bf19995ed7920ee69d582c8c4909e5da429501e0392c7f3845",
+      "stories": [
+        11
+      ]
+    },
+    {
+      "logical_id": "logs/llama-qwen36-moe-20260924.log",
+      "bytes": 1847,
+      "lines": 18,
+      "mtime_utc": "2026-09-24T02:55:17Z",
+      "sha256": "52ce1a21b9cb2ad539b5ff64bb6cf2d2b055a3cc6276335cc810d56fb463a16f",
+      "stories": [
+        11
+      ]
+    },
+    {
+      "logical_id": "flashnext-recovery/HANDOFF.md",
+      "bytes": 6599,
+      "lines": 121,
+      "mtime_utc": "2026-09-22T15:40:16Z",
+      "sha256": "9a9faa32b402a1f2c474a8e6305e2a409f5d072c3b9257ba2f975a06eee69acf",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "flashnext-recovery/optimization/validation.json",
+      "bytes": 955,
+      "lines": 23,
+      "mtime_utc": "2026-09-22T17:33:43Z",
+      "sha256": "5f7bcec1778211a96c15b9cf81f68cbcce8c084a3d735b125dd76163bef97c96",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "flashnext-recovery/embedding-validation.json",
+      "bytes": 232,
+      "lines": 10,
+      "mtime_utc": "2026-09-22T15:14:29Z",
+      "sha256": "2a3b858e6406d8d71b99b4d31943451142ce5eb05ce2616a8a8fa650e227ae1a",
+      "stories": [
+        8
+      ]
+    },
+    {
+      "logical_id": "flashnext-recovery/arena-validation.json",
+      "bytes": 165,
+      "lines": 8,
+      "mtime_utc": "2026-09-22T15:22:22Z",
+      "sha256": "0cc94fb599ca226ba71185284d8b7b197e55bd91a881790d838934d21aebcb12",
+      "stories": [
+        8
+      ]
+    },
+    {
+      "logical_id": "flashnext-recovery/optimization/baseline-io-summary.json",
+      "bytes": 414,
+      "lines": 11,
+      "mtime_utc": "2026-09-22T17:02:28Z",
+      "sha256": "d50ad445549705350923f8010089cdcd2b80f0278628b838a66e0196ea203659",
+      "stories": [
+        9
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery43.log",
+      "bytes": 10082,
+      "lines": 145,
+      "mtime_utc": "2026-09-22T15:02:34Z",
+      "sha256": "bcd65b8cd819bc9da0be0ef822de439266fe971ceb3d4af3684b2fcdf893d72c",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery-monitor.log",
+      "bytes": 945,
+      "lines": 15,
+      "mtime_utc": "2026-09-22T15:03:14Z",
+      "sha256": "72d0c4d2cd150b269c6d97190bf592e1adeb8c0cf663a48b7ed111a3e3dbb01b",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery42-trim.log",
+      "bytes": 10082,
+      "lines": 145,
+      "mtime_utc": "2026-09-22T15:03:48Z",
+      "sha256": "ea1fbb016a7473479c99f8bb4690b6a8f0d665cb0879f025873751719f77a57b",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery41.log",
+      "bytes": 10082,
+      "lines": 145,
+      "mtime_utc": "2026-09-22T15:05:21Z",
+      "sha256": "9c33910f80b115f3142acfeedd4ce075cee6f962d873c2a48842efdd894ab2b5",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery42-jemalloc.log",
+      "bytes": 10082,
+      "lines": 145,
+      "mtime_utc": "2026-09-22T15:08:03Z",
+      "sha256": "073e46d89ac25c38c8bfaf970b8e0e579488cecb7cdcb98da1d6ae199ddc1bbc",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery40-expandable.log",
+      "bytes": 6913,
+      "lines": 106,
+      "mtime_utc": "2026-09-22T15:09:48Z",
+      "sha256": "7b03ef51ffcc968e8ae11a74b704a2a7f41dc20eb1c9cc9ed9b704a4a3ef5a4f",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery42-mmap.log",
+      "bytes": 7151,
+      "lines": 109,
+      "mtime_utc": "2026-09-22T15:15:37Z",
+      "sha256": "649fa0634a0a5193513958b871e7ce07f3fa55242f1bfd5439136d2a89bf8871",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery43-mmap.log",
+      "bytes": 10320,
+      "lines": 148,
+      "mtime_utc": "2026-09-22T15:16:36Z",
+      "sha256": "2000b1408171b80773425a48828257bb9ba8c794295a184c708d3c0137bfa5e6",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery45-filearena.log",
+      "bytes": 7888,
+      "lines": 122,
+      "mtime_utc": "2026-09-22T15:20:33Z",
+      "sha256": "907e9ff98123e702d3b21d08690592350f7ee010b10a4fdd7acaf4e91515c1bc",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery46-filearena.log",
+      "bytes": 5296,
+      "lines": 78,
+      "mtime_utc": "2026-09-22T15:23:53Z",
+      "sha256": "8b403d0bf3529be2b007598a7af947c64f517065e1f807b31f9d4baa441a7c18",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-exl3-recovery46-paced.log",
+      "bytes": 30695,
+      "lines": 463,
+      "mtime_utc": "2026-09-22T16:46:16Z",
+      "sha256": "06da19d42ba81312c489fb23970b2f6941913bcd2aa07ca9d4f23e8ba2c60edc",
+      "stories": [
+        7
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-lazy-20260922-server.log",
+      "bytes": 11167,
+      "lines": 183,
+      "mtime_utc": "2026-09-22T20:14:10Z",
+      "sha256": "6901522ae3d3d3ac727ac290a8c8f7dda1899a94d21e39452dde39c76165f26d",
+      "stories": [
+        1
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-lazy-75-20260922-server.log",
+      "bytes": 12219,
+      "lines": 197,
+      "mtime_utc": "2026-09-22T20:47:14Z",
+      "sha256": "b2f0ccf4892f8c2e31ceb1691376bf337f6344b5613ef80340e1729dcc1716dc",
+      "stories": [
+        1
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-lazy-metadata-75-20260922-server.log",
+      "bytes": 27364,
+      "lines": 431,
+      "mtime_utc": "2026-09-22T22:12:02Z",
+      "sha256": "543e4120ca2e1c48901b64bd1399fd423d895315c0eca336a08e2fbd5edaa365",
+      "stories": [
+        1
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-lazy-context32-20260922-server.log",
+      "bytes": 27258,
+      "lines": 414,
+      "mtime_utc": "2026-09-23T01:13:53Z",
+      "sha256": "c27a73fad2a6500ce99243958376a0a16c8ee9107b89a166635388e5ca94a84f",
+      "stories": [
+        1
+      ]
+    },
+    {
+      "logical_id": "logs/flashnext-full-bench-32k-20261004-b-server.log",
+      "bytes": 13455,
+      "lines": 166,
+      "mtime_utc": "2026-10-04T13:36:28Z",
+      "sha256": "de749e9033c43b1821387d6f39c282947886414693f7a80bc21070c5d578c1d5",
+      "stories": [
+        1
+      ]
+    },
+    {
+      "logical_id": "smart-nvme-20261103.txt",
+      "bytes": 2915,
+      "lines": 70,
+      "mtime_utc": "2026-11-03T23:20:38Z",
+      "sha256": "3d1e6e905947ecafe1d333262e963b1e07e836431af4de8cb48a7753c030e068",
+      "stories": [
+        10
+      ]
+    },
+    {
+      "logical_id": "strata-040-bench/abc_results.json",
+      "bytes": 27475,
+      "lines": 325,
+      "mtime_utc": "2026-11-22T07:24:26Z",
+      "sha256": "7eb2559a1079eab29e9fca429a9df21e1b3ff7b15e00c5a8c73fb4cfc1a71a94",
+      "stories": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "logical_id": "strata-040-bench/engine-arm_a_0148_baseline.log",
+      "bytes": 10710,
+      "lines": 90,
+      "mtime_utc": "2026-11-22T06:34:52Z",
+      "sha256": "05b963f332cac629977a386b96edaf6afd77cd7818ef089e4f8f193b893fa90e",
+      "stories": [
+        1,
+        2
+      ]
+    },
+    {
+      "logical_id": "strata-040-bench/engine-arm_b_040_lossless.log",
+      "bytes": 18721,
+      "lines": 144,
+      "mtime_utc": "2026-11-22T06:40:18Z",
+      "sha256": "60b1804968976f64eb54c8b1b1990c1d89360467521a24cfbac4cab7b36121fa",
+      "stories": [
+        1,
+        2
+      ]
+    },
+    {
+      "logical_id": "strata-040-bench/engine-arm_c_040_nitrous.log",
+      "bytes": 18843,
+      "lines": 143,
+      "mtime_utc": "2026-11-22T07:24:26Z",
+      "sha256": "0f7b2a129e2887e3fcaba6a091c8473dceb99e0a259d9167bfcd208cf8708270",
+      "stories": [
+        2
+      ]
+    },
+    {
+      "logical_id": "strata-q8g-040/engine-128k.log",
+      "bytes": 1324665,
+      "lines": 9745,
+      "mtime_utc": "2026-11-23T08:42:18Z",
+      "sha256": "5b08702388461aed2fbb597f3378b0606a446ea7058270dc52119c222ea499e6",
+      "stories": [
+        16
+      ]
+    },
+    {
+      "logical_id": "strata-q8g-040/runtime-telemetry-128k.jsonl",
+      "bytes": 67092368,
+      "lines": 57889,
+      "mtime_utc": "2026-11-24T00:20:04Z",
+      "sha256": "471e45ab503a91950a910872b470559d5fa4345f2e3bb1817340084a37bd8ac8",
+      "stories": [
+        10,
+        16
+      ]
+    },
+    {
+      "logical_id": "strata-q8g-0230/engine-128k.log",
+      "bytes": 2304450,
+      "lines": 17185,
+      "mtime_utc": "2026-11-28T18:09:17Z",
+      "sha256": "1decd2063ee77cb23fa995643e848851e93d9422b2e46ffc84462c942f5f79fe",
+      "stories": [
+        16
+      ]
+    },
+    {
+      "logical_id": "strata-q8g-0230/runtime-telemetry-128k.jsonl",
+      "bytes": 153405628,
+      "lines": 131705,
+      "mtime_utc": "2026-11-28T19:18:52Z",
+      "sha256": "e0e5214917b700849970e05d7fe881f4e47fb95ad4a103e9cc9da64a52100cbf",
+      "stories": [
+        10,
+        16
+      ]
+    },
+    {
+      "logical_id": "strata-0230/runtime/start-model-0230",
+      "bytes": 3940,
+      "lines": 98,
+      "mtime_utc": "2026-11-24T03:36:53Z",
+      "sha256": "d1b5d70bc94d4e4400895dd41e3b006c2eac1056d186a736cf52c059506bfd08",
+      "stories": [
+        10,
+        16
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/runA_v1183_baseline.eng.log",
+      "bytes": 18201,
+      "lines": 246,
+      "mtime_utc": "2026-11-27T19:53:34Z",
+      "sha256": "cd2b1aa201ac3e891d1b1c78d1c248190ee237905f9c67a385bf30a3e4139627",
+      "stories": [
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/run1_dual_lossless.eng.log",
+      "bytes": 8916,
+      "lines": 110,
+      "mtime_utc": "2026-11-27T23:24:23Z",
+      "sha256": "853ecbcde86f82b02bf85a56254fc3276a026929ab3297b7a453828e5df1fa0b",
+      "stories": [
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/armA_baseprof_zerodisk_mtp.eng.log",
+      "bytes": 50429,
+      "lines": 484,
+      "mtime_utc": "2026-11-27T23:48:18Z",
+      "sha256": "1e4a3a4ddc965cc6911ba0110c95ba1edeff2b87936416dda3468e811edae9d2",
+      "stories": [
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/armB1_sweprof_zerodisk_mtp.eng.log",
+      "bytes": 13903,
+      "lines": 136,
+      "mtime_utc": "2026-11-27T23:51:56Z",
+      "sha256": "82d03dc94a1ab93361ea6b6f1583fc2fcc0f55550ef0b5bf5e713a09c4ec1e29",
+      "stories": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/armB2_sweprof_zerodisk_dflash2.eng.log",
+      "bytes": 15898,
+      "lines": 154,
+      "mtime_utc": "2026-11-27T23:55:37Z",
+      "sha256": "3056d137416d8006d38fc648444e87cea5f16c686a30ead68ed22cd2080c4079",
+      "stories": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/armB3_sweprof_diskskip4_winner.eng.log",
+      "bytes": 20277,
+      "lines": 269,
+      "mtime_utc": "2026-11-28T00:04:28Z",
+      "sha256": "a5fa0a6ce2015256ae4ea8446267c203d5a179293ac38328a51bae4c9187eb40",
+      "stories": [
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/engine-128k.log",
+      "bytes": 4700197,
+      "lines": 41883,
+      "mtime_utc": "2026-11-28T16:03:18Z",
+      "sha256": "03afd7fd4eb4955a8689357d050e213c4535503f880208d6afcb422867fb0297",
+      "stories": [
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/token-savings.json",
+      "bytes": 2200,
+      "lines": 119,
+      "mtime_utc": "2026-11-28T16:03:02Z",
+      "sha256": "618f81dc1828f033a4d0737040340094b40f5979fbed735e5fb740f68190ced7",
+      "stories": [
+        6,
+        10
+      ]
+    },
+    {
+      "logical_id": "maya-glm53/photon_fast_results.json",
+      "bytes": 15406,
+      "lines": 279,
+      "mtime_utc": "2026-11-28T00:04:32Z",
+      "sha256": "cc0cf81eb36a330ced2691bb7c09cfc45788e080c4ed82d83cb429e069db12e5",
+      "stories": [
+        5,
+        6
+      ]
+    },
+    {
+      "logical_id": "glm53-maya-photon/README.md",
+      "bytes": 4792,
+      "lines": 68,
+      "mtime_utc": "2026-11-28T02:15:04Z",
+      "sha256": "9b2d07593c0c36db69d79aa1b51af9794a8b86a96fb5d1b5ae46b0a7ddb35f58",
+      "stories": [
+        6
+      ]
+    },
+    {
+      "logical_id": "glm53-maya-photon/benchmarks/RESULTS.md",
+      "bytes": 2951,
+      "lines": 40,
+      "mtime_utc": "2026-11-28T02:15:32Z",
+      "sha256": "e7eb9632c417a4704945c9cfcaa398ad417af6064cdc6b4740b71af1028556c7",
+      "stories": [
+        6
+      ]
+    },
+    {
+      "logical_id": "glm53-maya-photon/configs/env.example.sh",
+      "bytes": 1110,
+      "lines": 34,
+      "mtime_utc": "2026-11-28T02:15:28Z",
+      "sha256": "4a5f7928d8eadc8a67986537e94e39116c37d9401a2869b67de577890d29a32f",
+      "stories": [
+        10
+      ]
+    }
+  ]
+}
