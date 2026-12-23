@@ -70,8 +70,8 @@
 <text class="mono num" x="214.0" y="544.0" font-size="9.0" text-anchor="end" fill="#99A2B7">15,813 tok · 17.9× faster</text>
 <rect x="224.0" y="519.0" width="12.1" height="22" fill="rgba(233,230,221,0.10)" stroke="rgba(233,230,221,0.36)" stroke-width="1.2"/>
 <text class="mono num" x="243.1" y="534.0" font-size="10.2" font-weight="500" fill="#E9E6DD">0.46 s</text>
-<rect x="42" y="608" width="514" height="32" fill="#10224A" stroke="rgba(233,230,221,0.28)" stroke-width="1"/>
-<text class="mono num" x="54" y="628" font-size="9.6" fill="#C4C7D1">KV tiering: 32,768 / 131,072 QSA cells in VRAM + 1.55 GiB pinned DDR5 (100.00% VRAM hits)</text>
+<rect data-box-id="fig2-panel-a-footer" x="42" y="608" width="514" height="32" fill="#10224A" stroke="rgba(233,230,221,0.28)" stroke-width="1"/>
+<text data-in-box="fig2-panel-a-footer" class="mono num" x="54" y="628" font-size="9.1" fill="#C4C7D1">KV tiering: 32,768 / 131,072 VRAM QSA cells + 1.55 GiB pinned DDR5 (100.00% hits)</text>
 <text class="mono" x="596" y="158" font-size="10.2" font-weight="500" letter-spacing="0.06em" fill="#E9E6DD">PANEL B · 59,945-TOKEN THINKING PROMPT &amp; LIVE &gt;= 4,096-TOKEN PREFILL</text>
 <g data-axis-id="fig2-panel-b" data-axis-min="0" data-axis-max="3400.0">
 <line x1="792.0" y1="178.0" x2="792.0" y2="566.0" stroke="#E9E6DD" stroke-width="1"/>

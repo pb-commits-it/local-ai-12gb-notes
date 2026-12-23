@@ -25,12 +25,13 @@ jobs:
       - name: Verify commit identity and disallowed trailers
         run: |
           python3 - <<'PY'
+          import re
           import subprocess
           import sys
 
           allowed_author = "288492227+pb-commits-it@users.noreply.github.com"
           allowed_committers = {allowed_author, "noreply@github.com"}
-          trailer_prefix = ("co-" + "authored" + "-by:").lower()
+          trailer_re = re.compile(r"(?im)^\s*co-authored-by\s*:")
 
           out = subprocess.check_output(["git", "log", "--format=%H%x09%ae%x09%ce"], text=True)
           for row in out.splitlines():
@@ -45,10 +46,9 @@ jobs:
               if not rec or "\x00" not in rec:
                   continue
               sha, body = rec.split("\x00", 1)
-              for ln in body.splitlines():
-                  if ln.strip().lower().startswith(trailer_prefix):
-                      print(f"Disallowed trailer on {sha[:12]}", file=sys.stderr)
-                      sys.exit(1)
+              if trailer_re.search(body):
+                  print(f"Disallowed trailer on {sha[:12]}", file=sys.stderr)
+                  sys.exit(1)
           print("Commit identity and trailer checks passed.")
           PY
 
