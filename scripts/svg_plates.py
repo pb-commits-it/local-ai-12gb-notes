@@ -1,4 +1,4 @@
-"""Shared drbee.me Atlas SVG primitives, theme tokens, and embedded OFL fonts."""
+"""Shared SVG plate primitives, theme tokens, and embedded OFL fonts."""
 from __future__ import annotations
 
 import base64
@@ -61,8 +61,8 @@ def load_font_css(repo_root: Path) -> str:
         ("Inter Tight", 400, "normal", "inter-tight-latin-400-normal.woff2"),
         ("Inter Tight", 500, "normal", "inter-tight-latin-500-normal.woff2"),
         ("Inter Tight", 600, "normal", "inter-tight-latin-600-normal.woff2"),
-        ("IBM Plex Mono", 400, "normal", "ibm-plex-mono-latin-400-normal.woff2"),
-        ("IBM Plex Mono", 500, "normal", "ibm-plex-mono-latin-500-normal.woff2"),
+        ("IBM Plex Mono", 400, "normal", "IBMPlexMono-Regular.woff2"),
+        ("IBM Plex Mono", 500, "normal", "IBMPlexMono-Medium.woff2"),
     ]
     out: list[str] = []
     for fam, wt, style, fname in specs:

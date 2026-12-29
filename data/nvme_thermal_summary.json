@@ -449,7 +449,7 @@
   "photon_crosscheck": {
     "armA_baseprof_zerodisk_mtp_e2e_tok_s": 16.35,
     "armB1_nextn_mtp": {
-      "mean_e2e_tok_s": 21.79,
+      "mean_e2e_tok_s": 19.64,
       "task_tok_s": [
         22.71,
         22.43,
@@ -468,7 +468,7 @@
       ]
     },
     "armB2_dflash2": {
-      "mean_e2e_tok_s": 15.14,
+      "mean_e2e_tok_s": 14.24,
       "task_tok_s": [
         18.43,
         19.17,

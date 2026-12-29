@@ -1,7 +1,7 @@
 """Builder for Figure 4 (DWG LA-04) in light, dark, and phone."""
 from __future__ import annotations
 
-from scripts.atlas_svg import THEMES, desktop_plate, esc, h_zero_axis, phone_plate
+from scripts.svg_plates import THEMES, desktop_plate, esc, h_zero_axis, phone_plate
 
 
 def _contiguous_segments(bins: list[dict[str, str]], max_gap_h: float = 0.20) -> list[list[dict[str, str]]]:

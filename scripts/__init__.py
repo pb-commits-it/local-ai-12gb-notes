@@ -1,1 +1,1 @@
-"""Deterministic Atlas figure builder and SHA-256 provenance verifier."""
+"""Deterministic SVG figure builder and SHA-256 provenance verifier."""

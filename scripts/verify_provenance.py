@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -30,8 +31,8 @@ CHECKSUMMED_GLOBS: tuple[str, ...] = (
     "THIRD_PARTY_NOTICES.md",
     "README.md",
     "writeup.md",
-    ".github/workflows/ci.yml",
     "assets/fonts/OFL-*.txt",
+    "assets/fonts/*.woff2",
     "data/*.json",
     "data/*.csv",
     "figures/*.svg",
@@ -88,31 +89,45 @@ def _has_boundary_hit(words: list[str], targets: set[str], max_len: int) -> bool
 
 
 def _scan_optional_policy_dir(root: Path, policy_dir: Path | None) -> list[str]:
-    active_dir = policy_dir
-    if active_dir is None:
-        candidate = Path.home() / ".config" / "field-deployment"
-        if not candidate.is_dir():
-            return []
-        active_dir = candidate
-    elif not active_dir.is_dir():
-        return [f"missing_policy_dir:{active_dir.name}"]
+    if policy_dir is None:
+        return []
+    if not policy_dir.is_dir():
+        return [f"missing_policy_dir:{policy_dir.name}"]
 
-    loaded: dict[str, tuple[set[str], int]] = {}
-    for fname in ("denylist.txt", "setup-terms.txt", "attribution-terms.txt"):
-        fpath = active_dir / fname
-        if fpath.is_file():
-            targets = {
-                "".join(_words(ln))
-                for ln in fpath.read_text(encoding="utf-8").splitlines()
-                if ln.strip() and not ln.lstrip().startswith("#")
-            }
-            targets.discard("")
-            loaded[fpath.stem] = (targets, max((len(t) for t in targets), default=0))
+    loaded: dict[str, tuple[set[str], int, bool]] = {}
+    for fpath in sorted(policy_dir.glob("*.txt")):
+        if not fpath.is_file():
+            continue
+        lines = fpath.read_text(encoding="utf-8").splitlines()
+        docs_only = False
+        for ln in lines:
+            stripped = ln.strip()
+            if stripped:
+                docs_only = re.fullmatch(r"#\s*scope\s*:\s*docs", stripped, re.IGNORECASE) is not None
+                break
+        targets = {
+            "".join(_words(ln))
+            for ln in lines
+            if ln.strip() and not ln.lstrip().startswith("#")
+        }
+        targets.discard("")
+        loaded[fpath.stem] = (targets, max((len(t) for t in targets), default=0), docs_only)
     if not loaded:
         return []
 
     issues: list[str] = []
-    scan_globs = ("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "writeup.md", ".github/workflows/*.yml", "data/*.json", "data/*.csv", "figures/*.svg", "scripts/*.py", "tests/*.py")
+    scan_globs = (
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "README.md",
+        "writeup.md",
+        "pyproject.toml",
+        "data/*.json",
+        "data/*.csv",
+        "figures/*.svg",
+        "scripts/*.py",
+        "tests/*.py",
+    )
     for pat in scan_globs:
         for p in sorted(root.glob(pat)):
             if not p.is_file():
@@ -122,8 +137,8 @@ def _scan_optional_policy_dir(root: Path, policy_dir: Path | None) -> list[str]:
             if p.suffix == ".svg":
                 txt = re.sub(r"data:font/woff2;base64,[A-Za-z0-9+/=]+", "", txt)
             toks = _words(txt)
-            for list_name, (targets, max_len) in loaded.items():
-                if list_name == "attribution-terms" and p.suffix not in {".md", ".txt"}:
+            for list_name, (targets, max_len, docs_only) in loaded.items():
+                if docs_only and p.suffix not in {".md", ".txt"}:
                     continue
                 if targets and _has_boundary_hit(toks, targets, max_len):
                     issues.append(f"policy_hit:{list_name}:{rel}")
@@ -278,6 +293,22 @@ def _check_git_identity(root: Path, *, check_signatures: bool = False) -> list[s
             issues.append(f"git_identity_mismatch:{sha[:12]}:{ae}:{ce}")
         if enforce_sig and sig != "G":
             issues.append(f"git_signature_not_good:{sha[:12]}:{sig}")
+    trailer_re = dict(GLOBAL_HYGIENE_REGEXES)["coauthor_trailer"]
+    body_proc = subprocess.run(
+        ["git", "-C", str(root), "log", "--all", "--format=%H%x00%B%x1e"],
+        capture_output=True,
+        text=True,
+    )
+    if body_proc.returncode != 0:
+        issues.append("git_log_bodies_failed")
+    else:
+        for rec in body_proc.stdout.split("\x1e"):
+            rec = rec.strip()
+            if not rec or "\x00" not in rec:
+                continue
+            sha, body = rec.split("\x00", 1)
+            if trailer_re.search(body):
+                issues.append(f"git_disallowed_trailer:{sha[:12]}")
     return issues
 
 
@@ -289,15 +320,26 @@ def verify_repository(
     policy_dir: Path | None = None,
 ) -> list[str]:
     issues: list[str] = []
-    req_files = ("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "writeup.md", ".github/workflows/ci.yml", "scripts/build_figures.py", *REQUIRED_OFL_FILES)
+    req_files = ("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "writeup.md", "scripts/build_figures.py", *REQUIRED_OFL_FILES)
     for req in req_files:
         if not (repo_root / req).is_file():
             issues.append(f"missing_required_file:{req}")
     if issues:
         return issues
+    if (repo_root / ".github").exists():
+        issues.append("disallowed_github_dir:.github")
     lic_txt = (repo_root / "LICENSE").read_text(encoding="utf-8")
     if not lic_txt.startswith("MIT License\n\nCopyright (c) 2026 Paul E. Bergeron\n"):
         issues.append("license_spdx_mit_header_mismatch")
+    notices_txt = (repo_root / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+    plex_ofl_txt = (repo_root / "assets" / "fonts" / "OFL-IBM-Plex-Mono.txt").read_text(encoding="utf-8")
+    if (
+        "Reserved Font Name" not in notices_txt
+        or '"Plex"' not in notices_txt
+        or "Reserved Font Name" not in plex_ofl_txt
+        or '"Plex"' not in plex_ofl_txt
+    ):
+        issues.append("missing_ofl_rfn_notice:Plex")
 
     issues.extend(_check_sha256sums(repo_root))
     issues.extend(verify_dataset_invariants(repo_root))
@@ -309,7 +351,7 @@ def verify_repository(
         txt = (repo_root / md_name).read_text(encoding="utf-8")
         issues.extend(_scan_text_hygiene(md_name, txt, check_prose_style=True))
         issues.extend(_check_metric_parity(md_name, txt))
-    for pat in ("THIRD_PARTY_NOTICES.md", "data/*.json", "data/*.csv", ".github/workflows/*.yml"):
+    for pat in ("THIRD_PARTY_NOTICES.md", "pyproject.toml", "data/*.json", "data/*.csv"):
         for p in sorted(repo_root.glob(pat)):
             rel = p.relative_to(repo_root).as_posix()
             issues.extend(_scan_text_hygiene(rel, p.read_text(encoding="utf-8")))
@@ -326,12 +368,19 @@ def main() -> int:
     )
     ap.add_argument("--repo", type=Path, default=REPO_ROOT, help="Repository root to verify")
     ap.add_argument("--check-signatures", action="store_true", help="Require SSH/GPG Good ('G') commit signatures")
-    ap.add_argument("--policy-dir", type=Path, default=None, help="Optional local hygiene policy directory")
+    ap.add_argument(
+        "--policy-dir",
+        type=Path,
+        default=None,
+        help="Optional local directory of *.txt term lists (or set PROVENANCE_POLICY_DIR); disabled by default.",
+    )
     args = ap.parse_args()
+    env_policy = os.environ.get("PROVENANCE_POLICY_DIR", "").strip()
+    resolved_policy = args.policy_dir if args.policy_dir is not None else (Path(env_policy) if env_policy else None)
     issues = verify_repository(
         args.repo.resolve(),
         check_signatures=args.check_signatures,
-        policy_dir=args.policy_dir,
+        policy_dir=resolved_policy,
     )
     if issues:
         for item in issues:

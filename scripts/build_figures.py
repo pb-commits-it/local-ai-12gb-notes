@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic generator for all 12 drbee.me Atlas SVG plates (LA-01..LA-04)."""
+"""Deterministic generator for all 12 SVG plates (LA-01..LA-04)."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.atlas_svg import load_font_css
+from scripts.svg_plates import load_font_css
 from scripts.plate_fig1_fig2 import build_fig1, build_fig2
 from scripts.plate_fig3 import build_fig3
 from scripts.plate_fig4 import build_fig4
@@ -52,7 +52,7 @@ def generate_all(repo_root: Path, out_dir: Path) -> list[Path]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Generate all 12 deterministic Atlas SVG plates.")
+    ap = argparse.ArgumentParser(description="Generate all 12 deterministic SVG plates.")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "figures", help="Output directory for SVG files")
     args = ap.parse_args()
     written = generate_all(REPO_ROOT, args.out_dir)

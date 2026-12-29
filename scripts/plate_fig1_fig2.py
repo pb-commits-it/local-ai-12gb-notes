@@ -1,7 +1,7 @@
 """Builders for DWG LA-01 and DWG LA-02 in light, dark, and phone."""
 from __future__ import annotations
 
-from scripts.atlas_svg import THEMES, desktop_plate, esc, h_zero_axis, phone_plate
+from scripts.svg_plates import THEMES, desktop_plate, esc, h_zero_axis, phone_plate
 
 
 def _hbar_row(

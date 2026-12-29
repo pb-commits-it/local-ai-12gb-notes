@@ -1,9 +1,11 @@
-"""Manifest SHA-256 constants, dataset-backed numeric/range allowlist, and public hygiene rules."""
+"""Manifest SHA-256 constants, curated numeric/range allowlist, dataset recomputation invariants, and public hygiene rules."""
 from __future__ import annotations
 
 import csv
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import re
+import statistics
 from pathlib import Path
 
 EXPECTED_RAW_DIGESTS: tuple[tuple[str, str], ...] = (
@@ -55,9 +57,9 @@ EXPECTED_RAW_DIGESTS: tuple[tuple[str, str], ...] = (
         "618f81dc1828f033a4d0737040340094b40f5979fbed735e5fb740f68190ced7",
     ),
     ("maya-glm53/photon_fast_results.json", "cc0cf81eb36a330ced2691bb7c09cfc45788e080c4ed82d83cb429e069db12e5"),
-    ("glm53-maya-photon/README.md", "9b2d07593c0c36db69d79aa1b51af9794a8b86a96fb5d1b5ae46b0a7ddb35f58"),
-    ("glm53-maya-photon/benchmarks/RESULTS.md", "e7eb9632c417a4704945c9cfcaa398ad417af6064cdc6b4740b71af1028556c7"),
-    ("glm53-maya-photon/configs/env.example.sh", "4a5f7928d8eadc8a67986537e94e39116c37d9401a2869b67de577890d29a32f"),
+    ("photon/README.md", "9b2d07593c0c36db69d79aa1b51af9794a8b86a96fb5d1b5ae46b0a7ddb35f58"),
+    ("photon/benchmarks/RESULTS.md", "e7eb9632c417a4704945c9cfcaa398ad417af6064cdc6b4740b71af1028556c7"),
+    ("photon/configs/env.example.sh", "4a5f7928d8eadc8a67986537e94e39116c37d9401a2869b67de577890d29a32f"),
 )
 EXPECTED_RAW_SHA256: dict[str, str] = dict(EXPECTED_RAW_DIGESTS)
 
@@ -76,7 +78,7 @@ RANGE_METRIC_RE = re.compile(
 VERIFIED_METRIC_LEDGER: dict[str, set[str]] = {
     "%": {
         "0.04", "0.2", "1", "9.7", "13", "13.5", "13.6", "14", "20.0", "21.6", "26.8",
-        "37.7", "43.9", "44", "51.5", "63.3", "66.28", "66.3", "68.25", "68.3", "70.1",
+        "37.7", "37.9", "38", "51.5", "63.3", "66.28", "66.3", "68.25", "68.3", "70.1",
         "70.8", "83.4", "97.0", "97.03", "99.6", "99.61", "100",
     },
     "/tok": {"56.6", "63.0", "70.5", "111.2"},
@@ -99,8 +101,8 @@ VERIFIED_METRIC_LEDGER: dict[str, set[str]] = {
     },
     "samples": {"0", "54", "57,889", "131,705"},
     "tok/s": {
-        "2.45", "3.31", "3.95", "4.62", "8.9", "8.90", "10.82", "15.1", "15.14", "16.35", "18.36",
-        "21.1", "21.79", "21.8", "24.24", "24.7", "24.70", "25.00", "25.1", "25.76", "25.9", "28.2",
+        "2.45", "3.31", "3.95", "4.62", "8.9", "8.90", "10.82", "14.24", "16.35", "18.36",
+        "19.64", "21.1", "24.24", "24.7", "24.70", "25.00", "25.1", "25.76", "25.9", "28.2",
         "28.20", "28.5", "45.09", "48.06", "48.45", "49.30", "53.02", "55.05", "55.48", "58.72",
         "68.0", "75.4", "77.47", "77.5", "83.00", "85.8", "86.6", "91.13", "92.55", "94.39", "97.56",
         "98.14", "100.1", "101.36", "105.02", "109.55", "123.90", "529.26", "571.89", "599.67",
@@ -120,6 +122,7 @@ GLOBAL_HYGIENE_REGEXES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("private_key_header", re.compile(r"BEGIN (?:OPENSSH|RSA|EC|DSA|PGP|PRIVATE) .*KEY")),
     ("ssh_public_key_blob", re.compile(r"\bssh-(?:ed25519|rsa)\s+AAAA[0-9A-Za-z+/=]{20,}")),
     ("local_home_path", re.compile(r"(?:/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+)")),
+    ("local_workspace_path", re.compile(r"(?<![A-Za-z0-9:._-])/(?:work|opt|srv)/[A-Za-z0-9._-]+")),
     ("coauthor_trailer", re.compile(r"(?im)^\s*co-authored-by\s*:")),
 )
 
@@ -177,6 +180,22 @@ def verify_dataset_invariants(repo_root: Path) -> list[str]:
     qwen = json.loads((data_dir / "qwen36_dense_vs_moe.json").read_text(encoding="utf-8"))
     if qwen.get("total_requests") != 299 or sum(len(lg["requests"]) for lg in qwen.get("logs", [])) != 299:
         issues.append("qwen36_request_count_mismatch")
+    qwen_by_name = {lg["filename"]: lg for lg in qwen.get("logs", [])}
+    dense_reqs = [float(r["decode_tok_s"]) for r in qwen_by_name.get("llama-qwen36.log", {}).get("requests", [])]
+    moe_reqs = [float(r["decode_tok_s"]) for r in qwen_by_name.get("llama-qwen36-moe.log", {}).get("requests", [])]
+    if not dense_reqs or not moe_reqs:
+        issues.append("qwen36_headline_ratio_mismatch")
+    else:
+        dense_med = round(statistics.median(dense_reqs), 2)
+        moe_med = round(statistics.median(moe_reqs), 2)
+        qwen_ratio = round(moe_med / dense_med, 1) if dense_med > 0 else 0.0
+        if (
+            dense_med != 4.62
+            or moe_med != 48.45
+            or qwen_ratio != 10.5
+            or f"{qwen_ratio:.1f}" not in VERIFIED_METRIC_LEDGER["×"]
+        ):
+            issues.append("qwen36_headline_ratio_mismatch")
 
     swap = json.loads((data_dir / "exllama_vs_strata_swap.json").read_text(encoding="utf-8"))
     if sum(len(lg["runs"]) for lg in swap.get("exllama_logs", [])) != 61:
@@ -191,6 +210,18 @@ def verify_dataset_invariants(repo_root: Path) -> list[str]:
                 issues.append(f"abc_unredacted_completion:{arm_key}:{tname}")
     if abc["arm_c_040_nitrous"]["tasks"]["T5_32k_thinking"]["math32k_pass"] is not False:
         issues.append("abc_nitrous_math32k_expected_false")
+    b_tasks = abc.get("arm_b_040_lossless", {}).get("tasks", {})
+    if len(b_tasks) != 5:
+        issues.append("abc_lossless_median_mismatch")
+    else:
+        b_med = round(statistics.median(float(v["decode_tok_s"]) for v in b_tasks.values()), 2)
+        if b_med != 105.02 or f"{b_med:.2f}" not in VERIFIED_METRIC_LEDGER["tok/s"]:
+            issues.append("abc_lossless_median_mismatch")
+        t3_ms = float(b_tasks["T3_8k_turn1"]["ttft_ms"])
+        t4_ms = float(b_tasks["T4_8k_turn2_cached"]["ttft_ms"])
+        ttft_ratio = round(t3_ms / t4_ms, 1) if t4_ms > 0 else 0.0
+        if ttft_ratio != 20.5 or f"{ttft_ratio:.1f}" not in VERIFIED_METRIC_LEDGER["×"]:
+            issues.append("abc_ttft_ratio_mismatch")
 
     rec = json.loads((data_dir / "recovery_10_trials.json").read_text(encoding="utf-8"))
     expected_bio_keys = {
@@ -216,6 +247,24 @@ def verify_dataset_invariants(repo_root: Path) -> list[str]:
     }
     if set(thermal.get("smart_20261103_scrubbed", {})) != expected_smart_keys:
         issues.append("smart_scrubbed_allowlist_mismatch")
+    ph = thermal.get("photon_crosscheck", {})
+    arm_means: dict[str, Decimal] = {}
+    for arm_key in ("armB1_nextn_mtp", "armB2_dflash2"):
+        arm_obj = ph.get(arm_key, {})
+        task_vals = arm_obj.get("task_tok_s", [])
+        if not task_vals:
+            issues.append(f"photon_drafter_mean_mismatch:{arm_key}")
+            continue
+        dec_vals = [Decimal(str(x)) for x in task_vals]
+        recomp = (sum(dec_vals) / Decimal(len(dec_vals))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        recorded = Decimal(str(arm_obj.get("mean_e2e_tok_s", -1)))
+        if recomp != recorded or f"{recomp:.2f}" not in VERIFIED_METRIC_LEDGER["tok/s"]:
+            issues.append(f"photon_drafter_mean_mismatch:{arm_key}")
+        arm_means[arm_key] = recomp
+    if len(arm_means) == 2 and arm_means["armB2_dflash2"] > 0:
+        gain_pct = round((float(arm_means["armB1_nextn_mtp"]) / float(arm_means["armB2_dflash2"]) - 1.0) * 100.0, 1)
+        if gain_pct != 37.9 or f"{gain_pct:.1f}" not in VERIFIED_METRIC_LEDGER["%"]:
+            issues.append("photon_drafter_gain_mismatch")
 
     with open(data_dir / "nvme_thermal_5day_bins.csv", "r", encoding="utf-8") as cf:
         bins = list(csv.DictReader(cf))
@@ -227,4 +276,15 @@ def verify_dataset_invariants(repo_root: Path) -> list[str]:
         issues.append("thermal_bins_coverage_or_gaps_mismatch")
     if float(bins[33]["max_c"]) != 78.85:
         issues.append("thermal_bins_peak_bin33_mismatch")
+    bins_peak = max(float(r["max_c"]) for r in bins)
+    if bins_peak != 78.85 or bins_peak != float(thermal.get("strata_photon_5day_0230", {}).get("max_c", -1)):
+        issues.append("thermal_bins_peak_mismatch")
+    active_h = round(len(bins) * 5 / 60, 1)
+    if active_h != 77.6 or f"{active_h:.1f}" not in VERIFIED_METRIC_LEDGER["h"]:
+        issues.append("thermal_bins_active_hours_mismatch")
+    bins_p50_sorted = sorted(float(r["p50_c"]) for r in bins)
+    if round(statistics.median(bins_p50_sorted), 2) != 61.85:
+        issues.append("thermal_bins_median_mismatch")
+    if bins_p50_sorted[int(0.95 * len(bins_p50_sorted))] != 68.85:
+        issues.append("thermal_bins_p95_mismatch")
     return issues

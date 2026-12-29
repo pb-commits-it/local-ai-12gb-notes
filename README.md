@@ -22,17 +22,19 @@ All measurements were recorded on **one 12 GB RTX 5070, Ryzen 7 9700X, 64 GB DDR
 | What does KV prefix caching save on 15.8K multi-turn loops? | Turn-2 TTFT dropped from **8.64 s to 0.42 s** (20.5× faster on 0.4.0 lossless; **100%** VRAM block-read hits on the two 0.4.0 arms, 97.0%–99.6% on 0.1.48); uncached 59,945-token (`T5_32k_thinking`, ~60K) prompt read in **22.73 s** (2,637 tok/s). | `data/abc_results_sanitized.json` |
 | Why did a 35B MoE outrun a 27B dense model on 12 GB VRAM? | Qwen 3.6 35B-A3B (~3B active/tok) decoded at **48.45 tok/s** median (n = 58; **55.05 tok/s** @ 128K, n = 137) vs **4.62 tok/s** on dense 27B (**n = 1**, 28-token prompt, 128 generated tokens)—**10.5×** as a single-run order-of-magnitude check across 299 total llama.cpp runs. | `data/qwen36_dense_vs_moe.json` |
 | How much did moving from ExLlama EXL3 to Strata IQ3_S change speed? | **~3–4× faster across different quantizations and builds** (not a controlled single-variable engine swap): ExLlama v3 lazy EXL3 warm medians of 24.7 and 28.2 tok/s (n = 61 total / 56 warm) vs Strata 0.1.48 **92.55 tok/s** (~3.3×) and Strata 0.4.0 lossless **105.02 tok/s** (94.39–123.90 tok/s across 5 single-run tasks, **~13%** / +13.5% over 0.1.48; no ablation isolates the remainder). | `data/exllama_vs_strata_swap.json`, `data/abc_results_sanitized.json` |
-| Did "nitrous" (AW-QTIP-64) or an external 717 MB drafter help? | Nitrous was slower on **5/5 tasks** (83.00–97.56 tok/s, 51.5%–63.3% vs 70.8%–83.4% cache hits) and failed `T5_32k_thinking` (59,945-token math); on Photon, 717 MB DFlash2 evicted 136 GPU experts so built-in NextN won by **+43.9%** (21.79 vs 15.14 tok/s). | `data/abc_results_sanitized.json`, `data/nvme_thermal_summary.json` |
+| Did "nitrous" (AW-QTIP-64) or an external 717 MB drafter help? | Nitrous was slower on **5/5 tasks** (83.00–97.56 tok/s, 51.5%–63.3% vs 70.8%–83.4% cache hits) and failed `T5_32k_thinking` (59,945-token math); on Photon, 717 MB DFlash2 evicted 136 GPU experts so built-in NextN won by **+37.9%** (19.64 vs 14.24 tok/s). | `data/abc_results_sanitized.json`, `data/nvme_thermal_summary.json` |
 | What did the 0.23.0 testbed logs show over 5 days? | Both series are **uncontrolled** (different prompt mixes and an experimental 0.23.0 branch carrying unpublished third-party changes alongside the ~760-line patch, ported as ~1,300 added C++/ASM lines onto upstream v0.2.15 in `pb-commits-it/strata-photon`): >= 4,096-token prompt reading median was **2,708 vs 2,385 tok/s** (~14% / +13.5%, n = 156 vs 247, not a controlled A/B), while >= 128-token decode median was **lower** (**75.4 vs 85.8 tok/s**, n = 1,864 vs 1,217). | `data/strata_photon_real_use.json` |
 
 ## Offline reproduction and verification
 
-Zero external services or GPUs are needed to rebuild all 12 SVG plates (4 light #EDEBE6, 4 dark #0A1834, 4 mobile <600 px) and run the verification suite (`SHA256SUMS` and manifest SHA-256 consistency, dataset-backed numeric and range allowlist across prose and SVGs, SVG zero-axis and gap-segment checks, git identity, and public hygiene scan):
+Zero external services or GPUs are needed to rebuild all 12 SVG plates (4 light #EDEBE6, 4 dark #0A1834, 4 mobile <600 px) and run the verification suite (`SHA256SUMS` and manifest SHA-256 consistency, curated numeric/range allowlist across prose and SVGs, dataset-invariant recomputation checks, SVG zero-axis and gap-segment checks, git identity, and public hygiene scan):
 
 ```bash
 python3 scripts/build_figures.py
 python3 scripts/verify_provenance.py
 python3 -m pytest -q
+sha256sum -c SHA256SUMS
+jq empty data/*.json
 ```
 
 ## Repository layout
