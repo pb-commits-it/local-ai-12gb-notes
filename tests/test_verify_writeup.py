@@ -256,7 +256,21 @@ def test_no_legacy_codename_or_personal_domain_in_live_tree() -> None:
     assert (REPO_ROOT / "scripts" / "svg_plates.py").is_file()
     assert not (REPO_ROOT / "scripts" / f"{legacy_codename}_svg.py").exists()
 
-    tracked = subprocess.check_output(["git", "-C", str(REPO_ROOT), "ls-files"], text=True).splitlines()
+    skip_dirs = {".git", "__pycache__", ".pytest_cache"}
+    git_proc = (
+        subprocess.run(["git", "-C", str(REPO_ROOT), "ls-files"], capture_output=True, text=True)
+        if (REPO_ROOT / ".git").exists() and shutil.which("git")
+        else None
+    )
+    if git_proc is not None and git_proc.returncode == 0:
+        tracked = git_proc.stdout.splitlines()
+    else:
+        tracked = sorted(
+            p.relative_to(REPO_ROOT).as_posix()
+            for p in REPO_ROOT.rglob("*")
+            if p.is_file() and not (skip_dirs & set(p.relative_to(REPO_ROOT).parts))
+        )
+    assert tracked
     hits: list[str] = []
     for rel in tracked:
         p = REPO_ROOT / rel
